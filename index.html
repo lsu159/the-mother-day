@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>母亲节快乐</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(180deg, #fff5f5 0%, #ffe4e8 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+
+        /* 标题样式 */
+        .title {
+            font-size: 28px;
+            color: #e88a9a;
+            margin-bottom: 30px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+
+        /* 信封动画容器 */
+        .envelope-container {
+            cursor: pointer;
+            margin-bottom: 30px;
+            animation: float 2s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .envelope {
+            width: 120px;
+            height: 80px;
+            background: #ffb6c1;
+            border-radius: 8px;
+            position: relative;
+            box-shadow: 0 4px 15px rgba(232, 138, 154, 0.3);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            border-left: 60px solid transparent;
+            border-right: 60px solid transparent;
+            border-top: 50px solid #ff9eb5;
+            transform-origin: top;
+            transition: transform 0.5s ease;
+        }
+
+        .envelope.open::before {
+            transform: rotateX(180deg);
+        }
+
+        .heart {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 24px;
+            z-index: 10;
+        }
+
+        /* 祝福文字 */
+        .blessing {
+            font-size: 18px;
+            color: #d47486;
+            margin-bottom: 40px;
+            line-height: 1.8;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.8s ease;
+        }
+
+        .blessing.show {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* 按钮样式 */
+        .btn {
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff9eb5 100%);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 16px;
+            border-radius: 30px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(232, 138, 154, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        /* 花朵装饰 */
+        .flowers {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            font-size: 30px;
+        }
+
+        /* 底部装饰 */
+        .footer {
+            margin-top: 50px;
+            font-size: 14px;
+            color: #e88a9a;
+        }
+
+        /* 内容区域 - 初始隐藏 */
+        .content {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .content.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* 主祝福卡片 */
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 20px;
+            box-shadow: 0 8px 30px rgba(232, 138, 154, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .card-title {
+            font-size: 32px;
+            color: #e88a9a;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .card-message {
+            font-size: 16px;
+            color: #666;
+            line-height: 2;
+            margin-bottom: 30px;
+        }
+
+        .love-heart {
+            font-size: 40px;
+            margin-bottom: 20px;
+            animation: heartbeat 1.2s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* 欢迎页面 */
+        .welcome {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 60vh;
+        }
+
+        .welcome-text {
+            font-size: 16px;
+            color: #d47486;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 欢迎页面 -->
+        <div class="welcome" id="welcome">
+            <div class="flowers">🌸  🌹</div>
+
+            <div class="envelope-container" onclick="openEnvelope()">
+                <div class="envelope" id="envelope">
+                    <div class="heart">💝</div>
+                </div>
+            </div>
+
+            <p class="blessing" id="blessing">您有一份新的祝福</p>
+
+            <button class="btn" onclick="openEnvelope()">拆开祝福</button>
+        </div>
+
+        <!-- 主内容页面 -->
+        <div class="content" id="content">
+            <div class="card">
+                <div class="love-heart">💐</div>
+                <div class="card-title">母亲节快乐</div>
+                <div class="card-message">
+                    亲爱的妈妈<br><br>
+                    感谢您多年的养育之恩<br>
+                    您的爱与关怀是我成长的阳光<br>
+                    愿您健康平安，笑口常开<br>
+                    永远年轻美丽<br><br>
+                    我爱您！
+                </div>
+                <div class="love-heart">❤️</div>
+            </div>
+
+            <div class="footer">
+                🌸 献给最爱的妈妈
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openEnvelope() {
+            const envelope = document.getElementById('envelope');
+            const blessing = document.getElementById('blessing');
+            const welcome = document.getElementById('welcome');
+            const content = document.getElementById('content');
+
+            // 打开信封动画
+            envelope.classList.add('open');
+            blessing.classList.add('show');
+
+            // 延迟显示主内容
+            setTimeout(() => {
+                welcome.style.display = 'none';
+                content.classList.add('show');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
